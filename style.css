@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: Roboto, Helvetica, Arial, sans-serif; }
+[hidden] { display: none !important; }
+
+/* Login screen (Image A) */
+#login { height: 100%; display: grid; place-items: center; background: #fff; padding: 16px; }
+.card { width: min(420px, 100%); padding: 48px 32px; text-align: center; box-shadow: 0 2px 16px rgba(0,0,0,.1); border-radius: 4px; }
+.card h1 { margin: 0 0 12px; font-weight: 400; font-size: 24px; color: #333; }
+.card p { color: #777; font-size: 14px; margin: 0 0 28px; }
+#sign-in { display: inline-flex; align-items: center; gap: 12px; padding: 4px 18px 4px 4px; border: 0; border-radius: 6px; background: #4f86ec; color: #fff; font-size: 15px; cursor: pointer; }
+#sign-in:disabled { opacity: .6; cursor: wait; }
+#sign-in .g { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 4px; background: #fff; color: #4f86ec; font-weight: 700; font-size: 20px; }
+#error { color: #c5221f !important; margin: 16px 0 0 !important; min-height: 1em; }
+
+/* 3D view */
+#app { height: 100%; background: #000; }
+#container { height: 100%; }
+
+/* Tile (Image B). --c is the colour for the net worth band. */
+.element { width: 120px; height: 160px; position: relative; text-align: center; color: #fff; cursor: default; user-select: none;
+  background: rgba(var(--c), .25); border: 1px solid rgba(var(--c), .7); box-shadow: 0 0 12px rgba(var(--c), .6); }
+.element:hover { border-color: #fff; box-shadow: 0 0 18px rgba(var(--c), 1); }
+.element.low  { --c: 239, 48, 34; }
+.element.mid  { --c: 253, 202, 53; }
+.element.high { --c: 58, 159, 72; }
+.element .country, .element .age { position: absolute; top: 6px; font-size: 11px; opacity: .85; }
+.element .country { left: 8px; }
+.element .age { right: 8px; }
+.element .photo { position: absolute; top: 24px; left: 20px; width: 80px; height: 88px; object-fit: cover; }
+.element .name { position: absolute; top: 117px; left: 4px; right: 4px; font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.element .interest { position: absolute; top: 135px; left: 4px; right: 4px; font-size: 10px; opacity: .8; }
+
+/* Controls */
+#menu { position: absolute; bottom: 20px; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; pointer-events: none; }
+#menu > * { pointer-events: auto; }
+#menu button, #sign-out { background: transparent; color: rgba(127,255,255,.8); border: 1px solid rgba(127,255,255,.6); padding: 8px 14px; cursor: pointer; }
+#menu button:hover, #menu button[aria-pressed="true"], #sign-out:hover { background: rgba(0,255,255,.35); color: #fff; }
+#sign-out { position: absolute; top: 12px; right: 12px; }
+.legend { display: flex; align-items: center; gap: 8px; margin-left: 24px; color: #fff; font-size: 12px; border: 1px solid #444; padding: 8px 10px; }
+.legend i { width: 120px; height: 10px; background: linear-gradient(90deg, #ef3022, #fdca35, #3a9f48); }
