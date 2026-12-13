@@ -4,7 +4,7 @@ import TWEEN from 'three/addons/libs/tween.module.js';
 import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
 import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
 import { netWorthBand } from './data.js';
-import { tablePositions, spherePositions, doubleHelixPositions, gridPositions } from './layouts.js';
+import { tablePositions, spherePositions, doubleHelixPositions, gridPositions, tetrahedronPositions } from './layouts.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -44,6 +44,13 @@ function buildTargets(count) {
     sphere: make(spherePositions(count), (p) => p.clone().multiplyScalar(2)), // face outwards
     helix: make(doubleHelixPositions(count), (p) => new THREE.Vector3(p.x * 2, p.y, p.z * 2)),
     grid: make(gridPositions(count)),
+    tetra: tetrahedronPositions(count).map((p) => {
+      const target = new THREE.Object3D();
+      target.position.set(p.x, p.y, p.z);
+      target.up.set(p.ux, p.uy, p.uz);
+      target.lookAt(p.x + p.nx, p.y + p.ny, p.z + p.nz);
+      return target;
+    }),
   };
 }
 
@@ -52,6 +59,7 @@ const VIEWS = {
   table: { distance: 3200, angle: 0 },
   sphere: { distance: 3200, angle: 0 },
   helix: { distance: 6400, angle: 0 }, // far enough to see both strands
+  tetra: { distance: 5600, angle: 0.6, height: 900 },
   grid: { distance: 7000, angle: 0.7, height: 1100 }, // from one side and above, so 5, 4 and 10 are all visible (Image C)
 };
 
