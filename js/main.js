@@ -2,7 +2,7 @@
 import { CONFIG } from './config.js';
 import { signIn, fetchSheetRows, signOut } from './google.js';
 import { rowsToPeople } from './data.js';
-import { createScene } from './scene.js';
+import { createScene } from './scene.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 const buttons = document.querySelectorAll('#menu button[data-layout]');
